@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-50;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    a.tactile-btn {
+        transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                    background-color 150ms ease,
+                    border-color 150ms ease,
+                    color 150ms ease,
+                    box-shadow 150ms ease;
+    }
+
+    button:not(:disabled):active,
+    [role='button']:not([aria-disabled='true']):active,
+    a.tactile-btn:active {
+        transform: scale(0.98);
+    }
+
+    :focus-visible {
+        outline: 2px solid #1d4ed8;
+        outline-offset: 2px;
+    }
+
+    .dark :focus-visible {
+        outline-color: #60a5fa;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    button:not(:disabled):active,
+    [role='button']:not([aria-disabled='true']):active,
+    a.tactile-btn:active {
+        transform: none !important;
+    }
+}
+
+@media print {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .no-print,
+    aside,
+    header,
+    nav,
+    [data-app-sidebar],
+    [data-app-topbar],
+    [data-flash-toast] {
+        display: none !important;
+    }
+
+    [data-app-shell],
+    [data-app-main],
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .print-card-clean {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .thermal-sheet,
+    .ticket-80mm {
+        width: 76mm !important;
+        max-width: 76mm !important;
+        margin: 0 auto !important;
+        padding: 3mm 2mm !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    .thermal-sheet *,
+    .ticket-80mm * {
+        color: #0f172a !important;
+        border-color: #334155 !important;
+    }
+
+    @page {
+        margin: 8mm;
+    }
+
+    @page thermal {
+        size: 80mm auto;
+        margin: 2mm;
+    }
+
+    .thermal-page {
+        page: thermal;
+    }
+}
